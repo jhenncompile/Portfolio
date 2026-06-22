@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jhenn.me — Tech, Community Builder & UI/UX Designer</title>
+  
+  <!-- Meta tags SEO -->
+  <meta name="description" content="Portafolio profesional de Jhenn, especializada en desarrollo frontend, diseño de interfaces UI/UX y creación de comunidades tecnológicas. Explorando la intersección entre código, diseño y comunidad.">
+  <meta name="keywords" content="Jhenn, Tech, Community Builder, UI/UX Designer, Frontend Developer, Web Design, Tailwind CSS">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Space Grotesk & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neonRed: '#ff0055',
+            darkBg: '#000000',
+            pureWhite: '#ffffff',
+          },
+          fontFamily: {
+            sans: ['"Space Grotesk"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          borderRadius: {
+            '4xl': '2rem',
+            '5xl': '2.5rem',
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #000000;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #ff0055;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff3377;
+    }
+
+    /* Selection Color */
+    ::selection {
+      background-color: #ff0055;
+      color: #ffffff;
+    }
+
+    /* Custom Animations */
+    @keyframes aurora-slow {
+      0%, 100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        filter: blur(100px);
+      }
+      33% {
+        transform: translate(50px, -70px) scale(1.2) rotate(120deg);
+        filter: blur(140px);
+      }
+      66% {
+        transform: translate(-30px, 30px) scale(0.9) rotate(240deg);
+        filter: blur(120px);
+      }
+    }
+    @keyframes aurora-reverse {
+      0%, 100% {
+        transform: translate(0, 0) scale(1) rotate(0deg);
+        filter: blur(120px);
+      }
+      50% {
+        transform: translate(-60px, 60px) scale(1.3) rotate(-180deg);
+        filter: blur(160px);
+      }
+    }
+    .animate-aurora-slow {
+      animation: aurora-slow 20s ease-in-out infinite;
+    }
+    .animate-aurora-reverse {
+      animation: aurora-reverse 25s ease-in-out infinite;
+    }
+
+    /* Glow Text Effect */
+    .text-glow {
+      text-shadow: 0 0 20px rgba(255, 0, 85, 0.4);
+    }
+    
+    /* Project Card Hover Number */
+    .project-card:hover .project-number {
+      color: #ff0055;
+      transform: translateX(10px);
+    }
+  </style>
+</head>
+<body class="bg-black text-white font-sans antialiased overflow-x-hidden">
+
+  <!-- ================= HEADER ================= -->
+  <header class="fixed top-0 left-0 w-full z-50 bg-black/40 backdrop-blur-xl border-b border-white/5 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="#" class="text-xl md:text-2xl font-bold tracking-tight text-white hover:text-neonRed transition-colors duration-300">
+        jhenn<span class="text-neonRed">.</span>me
+      </a>
+      
+      <!-- Nav Links (Desktop) -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium tracking-wide">
+        <a href="#inicio" class="text-white/75 hover:text-white transition-colors duration-300">Inicio</a>
+        <a href="#pilares" class="text-white/75 hover:text-white transition-colors duration-300">Pilares</a>
+        <a href="#proyectos" class="text-white/75 hover:text-white transition-colors duration-300">Proyectos</a>
+        <a href="#contacto" class="text-white/75 hover:text-white transition-colors duration-300">Contacto</a>
+      </nav>
+
+      <!-- CTA Button -->
+      <div class="hidden md:block">
+        <a href="#contacto" class="px-6 py-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-neonRed hover:border-neonRed text-sm font-medium text-white transition-all duration-300 hover:shadow-[0_0_20px_rgba(255,0,85,0.4)]">
+          Hablemos
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1.5 focus:outline-none z-50">
+        <span class="w-6 h-0.5 bg-white transition-transform duration-300" id="line1"></span>
+        <span class="w-6 h-0.5 bg-white transition-opacity duration-300" id="line2"></span>
+        <span class="w-6 h-0.5 bg-white transition-transform duration-300" id="line3"></span>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 w-full h-screen bg-black/95 flex flex-col justify-center items-center space-y-8 text-2xl font-bold tracking-wider transform translate-x-full transition-transform duration-300 md:hidden z-40">
+      <a href="#inicio" class="text-white/75 hover:text-neonRed transition-colors duration-300">Inicio</a>
+      <a href="#pilares" class="text-white/75 hover:text-neonRed transition-colors duration-300">Pilares</a>
+      <a href="#proyectos" class="text-white/75 hover:text-neonRed transition-colors duration-300">Proyectos</a>
+      <a href="#contacto" class="text-white/75 hover:text-neonRed transition-colors duration-300">Contacto</a>
+      <a href="#contacto" class="mt-4 px-8 py-3 rounded-full border border-neonRed bg-neonRed/10 text-lg text-white hover:bg-neonRed transition-all duration-300 shadow-[0_0_20px_rgba(255,0,85,0.3)]">
+        Hablemos
+      </a>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden px-6">
+    
+    <!-- Aurora Blur Background -->
+    <div class="absolute inset-0 overflow-hidden -z-10 bg-black">
+      <!-- Glow element 1 (Neon Red) -->
+      <div class="absolute top-1/4 left-1/4 w-[300px] md:w-[600px] h-[300px] md:h-[600px] rounded-full bg-[#ff0055] opacity-25 md:opacity-30 animate-aurora-slow"></div>
+      <!-- Glow element 2 (Subtle Dark Red/Purple) -->
+      <div class="absolute bottom-1/4 right-1/4 w-[250px] md:w-[500px] h-[250px] md:h-[500px] rounded-full bg-[#80002b] opacity-20 md:opacity-25 animate-aurora-reverse"></div>
+      <!-- Radial Mask to blend perfectly with black -->
+      <div class="absolute inset-0 bg-radial-gradient from-transparent via-black/50 to-black pointer-events-none"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto text-center z-10 py-12 md:py-24">
+      <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8 animate-fade-in">
+        <span class="w-2 h-2 rounded-full bg-neonRed animate-pulse"></span>
+        <span class="text-xs md:text-sm font-medium tracking-wide text-white/80">Disponible para nuevos proyectos</span>
+      </div>
+
+      <!-- Main Headline: Combines heavy geometric (bold Space Grotesk) with elegant italic serif (Playfair Display) -->
+      <h1 class="text-4xl sm:text-6xl md:text-[5.5rem] lg:text-[7rem] font-bold tracking-tighter text-white leading-[1.05] max-w-5xl mx-auto mb-10">
+        Diseño <span class="font-serif italic font-light text-neonRed text-glow">experiencias</span>, conecto <span class="font-serif italic font-light text-neonRed text-glow">comunidades</span> y escribo <span class="font-serif italic font-light text-white">código</span>.
+      </h1>
+
+      <!-- Short Creative Storytelling Intro -->
+      <p class="text-lg md:text-2xl text-white/60 font-light max-w-3xl mx-auto leading-relaxed mb-12 px-4">
+        Ingeniera de sistemas, constructora de comunidades y diseñadora UI/UX. Creo firmemente que la tecnología no solo se escribe en código, se vive y se comparte. Conecto la precisión de la lógica frontend con la empatía del diseño humano para impulsar espacios interactivos inolvidables.
+      </p>
+
+      <!-- Hero Call to Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+        <a href="#proyectos" class="w-full sm:w-auto px-8 py-4 rounded-full bg-neonRed text-white font-medium hover:bg-white hover:text-black transition-all duration-300 shadow-[0_4px_30px_rgba(255,0,85,0.35)] hover:shadow-none text-center">
+          Ver mis proyectos
+        </a>
+        <a href="#contacto" class="w-full sm:w-auto px-8 py-4 rounded-full border border-white/20 bg-white/5 backdrop-blur-md text-white font-medium hover:bg-white/10 hover:border-white transition-all duration-300 text-center">
+          Saber más de mí
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center space-y-2 opacity-60">
+      <span class="text-xs uppercase tracking-widest text-white/40">Deslizar</span>
+      <div class="w-5 h-8 rounded-full border border-white/30 flex items-start justify-center p-1">
+        <div class="w-1.5 h-1.5 rounded-full bg-neonRed animate-bounce mt-1"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= STATS SECTION ================= -->
+  <section class="py-24 bg-black px-6 border-y border-white/5 relative z-20">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Tagline/Title -->
+      <div class="text-center md:text-left mb-16">
+        <p class="text-neonRed text-sm font-semibold uppercase tracking-widest mb-2">Métricas de Impacto</p>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white">Resultados impulsados por la pasión</h2>
+      </div>
+
+      <!-- 3 White Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Stat Card 1 -->
+        <div class="bg-white rounded-3xl p-8 md:p-10 flex flex-col justify-between min-h-[250px] shadow-xl hover:translate-y-[-8px] transition-all duration-300 group">
+          <div class="flex justify-between items-start">
+            <span class="text-7xl md:text-8xl font-bold tracking-tighter text-neonRed transition-all duration-300 group-hover:scale-105">3x</span>
+            <div class="p-3 bg-neonRed/5 rounded-2xl">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-neonRed" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-xl md:text-2xl font-bold text-black mb-2">Impacto Multiplicador</h3>
+            <p class="text-black/60 text-sm md:text-base leading-relaxed">
+              Crecimiento exponencial en el alcance y visibilidad de proyectos tecnológicos locales e iniciativas de formación técnica.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stat Card 2 -->
+        <div class="bg-white rounded-3xl p-8 md:p-10 flex flex-col justify-between min-h-[250px] shadow-xl hover:translate-y-[-8px] transition-all duration-300 group">
+          <div class="flex justify-between items-start">
+            <span class="text-7xl md:text-8xl font-bold tracking-tighter text-neonRed transition-all duration-300 group-hover:scale-105">+65%</span>
+            <div class="p-3 bg-neonRed/5 rounded-2xl">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-neonRed" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-xl md:text-2xl font-bold text-black mb-2">Retención de Comunidad</h3>
+            <p class="text-black/60 text-sm md:text-base leading-relaxed">
+              Tasa de participación activa sostenida en eventos, talleres prácticos y programas de mentoría a largo plazo.
+            </p>
+          </div>
+        </div>
+
+        <!-- Stat Card 3 -->
+        <div class="bg-white rounded-3xl p-8 md:p-10 flex flex-col justify-between min-h-[250px] shadow-xl hover:translate-y-[-8px] transition-all duration-300 group">
+          <div class="flex justify-between items-start">
+            <span class="text-7xl md:text-8xl font-bold tracking-tighter text-neonRed transition-all duration-300 group-hover:scale-105">100%</span>
+            <div class="p-3 bg-neonRed/5 rounded-2xl">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-neonRed" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-xl md:text-2xl font-bold text-black mb-2">User-Centric Delivery</h3>
+            <p class="text-black/60 text-sm md:text-base leading-relaxed">
+              Enfoque inquebrantable en metodologías de diseño accesibles, validación con usuarios y tests de usabilidad reales.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PILLARS SECTION ================= -->
+  <section id="pilares" class="py-24 bg-black px-6 relative z-20 overflow-hidden">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Headers -->
+      <div class="text-center max-w-3xl mx-auto mb-20">
+        <p class="text-neonRed text-sm font-semibold uppercase tracking-widest mb-2">Mis Pilares</p>
+        <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white mb-6">La intersección de mis tres mundos</h2>
+        <p class="text-white/60 text-sm md:text-lg">
+          No entiendo el desarrollo sin un diseño intuitivo, ni el diseño sin una comunidad activa que le dé sentido. Mis pilares definen cómo abordo cada reto.
+        </p>
+      </div>
+
+      <!-- Asymmetrical 3-Card Layout -->
+      <!-- 
+        We use custom responsive grid with translation offsets to achieve a gorgeous dynamic, high-fashion asymmetrical layout.
+      -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch pt-6 pb-12">
+        
+        <!-- Pillar Card 1: Tech (Dark Background) -->
+        <div class="relative bg-zinc-950/70 border border-white/10 rounded-3xl p-8 md:p-10 flex flex-col justify-between min-h-[380px] hover:border-neonRed/50 hover:bg-zinc-950/90 transition-all duration-300 lg:-translate-y-4">
+          <div>
+            <!-- Decorative Icon -->
+            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-neonRed mb-8">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-4">Tech / Frontend</h3>
+            <p class="text-white/60 text-sm md:text-base leading-relaxed">
+              Desarrollo con HTML, CSS, JavaScript moderno y frameworks reactivos. Busco siempre un código limpio, modular y optimizado para asegurar interacciones ultrarrápidas y una accesibilidad digital intachable.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-white/80 border border-white/5">JavaScript (ES6+)</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-white/80 border border-white/5">Tailwind CSS</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-white/80 border border-white/5">React / Next.js</span>
+          </div>
+        </div>
+
+        <!-- Pillar Card 2: Community (Vibrant Red Gradient Background, White Text) -->
+        <div class="relative bg-gradient-to-br from-neonRed to-[#aa0033] rounded-3xl p-8 md:p-10 flex flex-col justify-between min-h-[400px] lg:translate-y-4 shadow-[0_15px_40px_rgba(255,0,85,0.3)] hover:scale-[1.02] transition-all duration-300 text-white">
+          <div>
+            <!-- Decorative Icon -->
+            <div class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white mb-8">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Community Builder</h3>
+            <p class="text-white/95 text-sm md:text-base leading-relaxed">
+              La tecnología tiene sentido cuando conecta vidas. Organizo y modero comunidades tech con el objetivo de fomentar el aprendizaje compartido, el networking inclusivo y la equidad de oportunidades en la industria.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 rounded-full bg-white/20 text-white border border-white/10">WTM Enthusiast</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-white/20 text-white border border-white/10">Tech Mentoring</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-white/20 text-white border border-white/10">Event Lead</span>
+          </div>
+        </div>
+
+        <!-- Pillar Card 3: UI/UX Design (Dark Background) -->
+        <div class="relative bg-zinc-950/70 border border-white/10 rounded-3xl p-8 md:p-10 flex flex-col justify-between min-h-[380px] hover:border-neonRed/50 hover:bg-zinc-950/90 transition-all duration-300 lg:-translate-y-4">
+          <div>
+            <!-- Decorative Icon -->
+            <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-neonRed mb-8">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" />
+              </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-white mb-4">UI/UX Design</h3>
+            <p class="text-white/60 text-sm md:text-base leading-relaxed">
+              Diseño con empatía estética. Traduzco ideas complejas en wireframes minimalistas y prototipos funcionales de alto impacto. Valoro la simplicidad visual, los sistemas de diseño modulares y el uso dinámico del color.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-2">
+            <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-white/80 border border-white/5">Figma Expert</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-white/80 border border-white/5">Design Systems</span>
+            <span class="text-xs px-3 py-1 rounded-full bg-white/5 text-white/80 border border-white/5">Prototyping</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS SECTION ================= -->
+  <section id="proyectos" class="py-24 bg-black px-6 border-t border-white/5 relative z-20">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Section Headers -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-16">
+        <div>
+          <p class="text-neonRed text-sm font-semibold uppercase tracking-widest mb-2">Portafolio</p>
+          <h2 class="text-3xl md:text-5xl font-bold tracking-tight text-white">Proyectos Destacados</h2>
+        </div>
+        <p class="text-white/40 text-sm md:text-base max-w-sm mt-4 md:mt-0 font-light">
+          Una selección de trabajos donde convergen la ingeniería, el diseño de interacción y la conexión social.
+        </p>
+      </div>
+
+      <!-- Minimalist Numbered Grid (01, 02, 03) -->
+      <div class="space-y-6">
+        
+        <!-- Project 01 -->
+        <div class="project-card group relative bg-zinc-950/40 hover:bg-zinc-950/80 border border-white/5 rounded-3xl p-8 md:p-12 transition-all duration-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 overflow-hidden">
+          <!-- Subtle hover background glow -->
+          <div class="absolute inset-0 bg-gradient-to-r from-neonRed/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+          
+          <div class="flex flex-col md:flex-row items-start gap-6 md:gap-12 relative z-10">
+            <!-- Project Number with custom styling and micro-animation on hover -->
+            <span class="project-number text-5xl md:text-7xl font-bold text-white/10 tracking-tight transition-all duration-300 select-none">01</span>
+            
+            <div class="max-w-xl">
+              <div class="flex items-center space-x-3 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-neonRed/10 text-neonRed text-xs font-semibold uppercase tracking-wider">Tech & Community</span>
+              </div>
+              <h3 class="text-2xl md:text-3xl font-bold text-white mb-3 group-hover:text-neonRed transition-colors duration-300">DevNexus Hub</h3>
+              <p class="text-white/60 text-sm md:text-base leading-relaxed">
+                Plataforma de código abierto diseñada para la gestión, escalabilidad y mentorías en comunidades tecnológicas locales. Integra analíticas avanzadas de participación, registro de eventos y un sistema inteligente de emparejamiento para mentorías técnicas.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-4 self-end md:self-center relative z-10">
+            <a href="#" class="p-4 rounded-full border border-white/10 bg-white/5 text-white hover:bg-neonRed hover:border-neonRed hover:text-white transition-all duration-300 hover:scale-105" aria-label="Ver código de DevNexus Hub">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </a>
+            <a href="#" class="px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-neonRed hover:text-white transition-all duration-300 flex items-center space-x-2 group/btn">
+              <span>Caso de Estudio</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 02 -->
+        <div class="project-card group relative bg-zinc-950/40 hover:bg-zinc-950/80 border border-white/5 rounded-3xl p-8 md:p-12 transition-all duration-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-r from-neonRed/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+          
+          <div class="flex flex-col md:flex-row items-start gap-6 md:gap-12 relative z-10">
+            <span class="project-number text-5xl md:text-7xl font-bold text-white/10 tracking-tight transition-all duration-300 select-none">02</span>
+            
+            <div class="max-w-xl">
+              <div class="flex items-center space-x-3 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-neonRed/10 text-neonRed text-xs font-semibold uppercase tracking-wider">UI/UX Design</span>
+              </div>
+              <h3 class="text-2xl md:text-3xl font-bold text-white mb-3 group-hover:text-neonRed transition-colors duration-300">Aura Design System</h3>
+              <p class="text-white/60 text-sm md:text-base leading-relaxed">
+                Sistema de diseño altamente dinámico y accesible, enfocado en el modo oscuro absoluto. Incluye una arquitectura robusta de tokens semánticos de color, componentes listos para Figma, y directrices estrictas de accesibilidad WCAG 2.1 AA.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-4 self-end md:self-center relative z-10">
+            <a href="#" class="p-4 rounded-full border border-white/10 bg-white/5 text-white hover:bg-neonRed hover:border-neonRed hover:text-white transition-all duration-300 hover:scale-105" aria-label="Ver Figma de Aura Design System">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </a>
+            <a href="#" class="px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-neonRed hover:text-white transition-all duration-300 flex items-center space-x-2 group/btn">
+              <span>Caso de Estudio</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 03 -->
+        <div class="project-card group relative bg-zinc-950/40 hover:bg-zinc-950/80 border border-white/5 rounded-3xl p-8 md:p-12 transition-all duration-300 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-r from-neonRed/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+          
+          <div class="flex flex-col md:flex-row items-start gap-6 md:gap-12 relative z-10">
+            <span class="project-number text-5xl md:text-7xl font-bold text-white/10 tracking-tight transition-all duration-300 select-none">03</span>
+            
+            <div class="max-w-xl">
+              <div class="flex items-center space-x-3 mb-3">
+                <span class="px-2.5 py-0.5 rounded-full bg-neonRed/10 text-neonRed text-xs font-semibold uppercase tracking-wider">Frontend & UI/UX</span>
+              </div>
+              <h3 class="text-2xl md:text-3xl font-bold text-white mb-3 group-hover:text-neonRed transition-colors duration-300">Women in Tech Latam</h3>
+              <p class="text-white/60 text-sm md:text-base leading-relaxed">
+                Rediseño de experiencia e implementación de frontend del portal oficial, facilitando el acceso a mentorías, becas y redes de apoyo a mujeres latinoamericanas en áreas STEM. Optimizado para dispositivos móviles y conexiones de red de baja velocidad.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center space-x-4 self-end md:self-center relative z-10">
+            <a href="#" class="p-4 rounded-full border border-white/10 bg-white/5 text-white hover:bg-neonRed hover:border-neonRed hover:text-white transition-all duration-300 hover:scale-105" aria-label="Ver demostración de Women in Tech">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+            </a>
+            <a href="#" class="px-6 py-3 rounded-full bg-white text-black font-semibold hover:bg-neonRed hover:text-white transition-all duration-300 flex items-center space-x-2 group/btn">
+              <span>Caso de Estudio</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover/btn:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER / CONTACT SECTION ================= -->
+  <footer id="contacto" class="relative py-24 bg-black px-6 border-t border-white/5 overflow-hidden">
+    
+    <!-- Background Grid Line Decor -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      
+      <!-- Split Layout CTA -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
+        <div>
+          <span class="text-neonRed text-sm font-semibold uppercase tracking-widest mb-4 inline-block">¿Hablamos?</span>
+          <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6 leading-[1.1]">
+            Hagamos que las cosas ocurran.
+          </h2>
+          <p class="text-white/60 text-sm md:text-lg max-w-md font-light leading-relaxed mb-8">
+            Si buscas una ingeniera frontend, una líder comunitaria o una diseñadora UI/UX dispuesta a crear experiencias inolvidables, escríbeme.
+          </p>
+          
+          <!-- Quick Info -->
+          <div class="space-y-4">
+            <a href="mailto:hola@jhenn.me" class="flex items-center space-x-3 text-white hover:text-neonRed transition-colors duration-300">
+              <span class="p-2 bg-white/5 border border-white/10 rounded-xl text-neonRed">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </span>
+              <span class="text-base md:text-lg font-medium">hola@jhenn.me</span>
+            </a>
+            <div class="flex items-center space-x-3 text-white/70">
+              <span class="p-2 bg-white/5 border border-white/10 rounded-xl text-white/55">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </span>
+              <span class="text-sm md:text-base">Bolivia / Remoto</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal contact form or box -->
+        <div class="bg-zinc-950/80 border border-white/10 rounded-4xl p-8 md:p-10 flex flex-col justify-between">
+          <form class="space-y-6">
+            <div>
+              <label for="nombre" class="block text-xs uppercase tracking-widest text-white/60 mb-2">Nombre</label>
+              <input type="text" id="nombre" class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-neonRed transition-colors" placeholder="Tu nombre" required>
+            </div>
+            <div>
+              <label for="email" class="block text-xs uppercase tracking-widest text-white/60 mb-2">Email</label>
+              <input type="email" id="email" class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-neonRed transition-colors" placeholder="tu@email.com" required>
+            </div>
+            <div>
+              <label for="mensaje" class="block text-xs uppercase tracking-widest text-white/60 mb-2">Mensaje</label>
+              <textarea id="mensaje" rows="4" class="w-full bg-white/5 border border-white/10 rounded-2xl px-4 py-3 text-white focus:outline-none focus:border-neonRed transition-colors resize-none" placeholder="¿En qué puedo ayudarte?" required></textarea>
+            </div>
+            <button type="submit" class="w-full py-4 rounded-2xl bg-neonRed hover:bg-white hover:text-black font-semibold text-white transition-all duration-300 shadow-[0_4px_25px_rgba(255,0,85,0.25)] hover:shadow-none">
+              Enviar Mensaje
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Bottom footer metadata -->
+      <div class="border-t border-white/10 pt-10 flex flex-col md:flex-row items-center justify-between gap-6">
+        <span class="text-white/40 text-sm font-light">
+          &copy; 2026 jhenn.me. Todos los derechos reservados.
+        </span>
+        
+        <!-- Social clean links -->
+        <div class="flex items-center space-x-6 text-sm font-medium tracking-wide">
+          <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-neonRed transition-colors duration-300">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-neonRed transition-colors duration-300">LinkedIn</a>
+          <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-neonRed transition-colors duration-300">Twitter</a>
+          <a href="https://dribbble.com" target="_blank" rel="noopener noreferrer" class="text-white/60 hover:text-neonRed transition-colors duration-300">Dribbble</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script>
+    // Mobile menu toggle logic
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const line1 = document.getElementById('line1');
+    const line2 = document.getElementById('line2');
+    const line3 = document.getElementById('line3');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isOpened = mobileMenu.classList.contains('translate-x-0');
+      
+      if (isOpened) {
+        mobileMenu.classList.remove('translate-x-0');
+        mobileMenu.classList.add('translate-x-full');
+        line1.classList.remove('rotate-45', 'translate-y-2');
+        line2.classList.remove('opacity-0');
+        line3.classList.remove('-rotate-45', '-translate-y-2');
+      } else {
+        mobileMenu.classList.remove('translate-x-full');
+        mobileMenu.classList.add('translate-x-0');
+        line1.classList.add('rotate-45', 'translate-y-2');
+        line2.classList.add('opacity-0');
+        line3.classList.add('-rotate-45', '-translate-y-2');
+      }
+    });
+
+    // Close mobile menu on clicking any navigation link
+    const mobileLinks = mobileMenu.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+        mobileMenu.classList.remove('translate-x-0');
+        line1.classList.remove('rotate-45', 'translate-y-2');
+        line2.classList.remove('opacity-0');
+        line3.classList.remove('-rotate-45', '-translate-y-2');
+      });
+    });
+
+    // Subtle header scroll styling
+    window.addEventListener('scroll', () => {
+      const header = document.querySelector('header');
+      if (window.scrollY > 50) {
+        header.classList.add('bg-black/80', 'py-4');
+        header.classList.remove('bg-black/40', 'py-6');
+      } else {
+        header.classList.remove('bg-black/80', 'py-4');
+        header.classList.add('bg-black/40', 'py-6');
+      }
+    });
+  </script>
+</body>
+</html>
